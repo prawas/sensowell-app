@@ -43,4 +43,11 @@ class AppColors {
     colors: [deepTeal, oceanBlue, lavender],
     stops: [0.0, 0.55, 1.0],
   );
+
+  static const LinearGradient onboardingBaseGradient = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF111827), Color(0xFF0A0E15), Color(0xFF06080C)],
+    stops: [0.0, 0.55, 1.0],
+  );
 }

@@ -17,7 +17,10 @@ class SensowellButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final labelStyle = GoogleFonts.inter(fontSize: 16,fontWeight: FontWeight.w600);
+    final labelStyle = GoogleFonts.inter(
+      fontSize: 16,
+      fontWeight: FontWeight.w600,
+    );
     if (variant == SensowellButtonVariant.secondary) {
       return OutlinedButton(
         onPressed: onPressed,
@@ -25,9 +28,9 @@ class SensowellButton extends StatelessWidget {
           minimumSize: Size.fromHeight(56),
           shape: StadiumBorder(),
           foregroundColor: AppColors.sand,
-          backgroundColor: AppColors.white.withValues(alpha:0.06),
+          backgroundColor: AppColors.white.withValues(alpha: 0.06),
           side: BorderSide(color: AppColors.sand, width: 0.02),
-          textStyle: labelStyle
+          textStyle: labelStyle,
         ),
         child: Text(label),
       );
@@ -40,9 +43,45 @@ class SensowellButton extends StatelessWidget {
         shape: StadiumBorder(),
         backgroundColor: AppColors.sand,
         foregroundColor: AppColors.graphite,
-        textStyle: labelStyle
+        textStyle: labelStyle,
       ),
       child: Text(label),
+    );
+  }
+}
+// back button container 
+class SensowellBackButton extends StatelessWidget {
+  final VoidCallback? onPressed;   // optional: custom action
+
+  const SensowellBackButton({super.key, this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      onPressed: onPressed ?? () => Navigator.pop(context),
+      icon: Icon(Icons.chevron_left),
+      style: IconButton.styleFrom(
+        foregroundColor: AppColors.white,
+        backgroundColor: AppColors.white.withValues(alpha: 0.1),
+        fixedSize: Size(40, 40),
+      ),
+    );
+  }
+}
+
+// text link: 'Forgot password?', 'Create an account', 'Back to log in'
+class SensowellTextLink extends StatelessWidget {
+  final String label;
+  final VoidCallback? onPressed;
+
+  const SensowellTextLink({super.key, required this.label, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(foregroundColor: AppColors.white),
+      child: Text(label, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w500)),
     );
   }
 }
